@@ -63,7 +63,13 @@ end
 ---------------------------------------------------------------- use cases
 
 -- Questlines the player chose to track (Settings: "Track: ..."; /bq track).
-function App.IsTracked(line) return not (db and db.settings["track_" .. line.id] == false) end
+-- A line with trackedByDefault = false (the Darkmoon ticket bag) stays off
+-- until the player ticks it.
+function App.IsTracked(line)
+  local choice = db and db.settings["track_" .. line.id]
+  if choice == nil then return line.trackedByDefault ~= false end
+  return choice
+end
 function App.SetTracked(line, on) db.settings["track_" .. line.id] = on and true or false end
 
 function App.Lines()
