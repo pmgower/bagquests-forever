@@ -84,7 +84,7 @@ function SettingsPanel.Init(settings)
       line.faction and (line.faction .. " only. ") or "", line.slots and (line.slots .. "-slot bag") or "Bag",
       line.minLevel)
     add(settings, "track_" .. line.id, string.format("Track: %s (%s slots, lvl %d)", line.title,
-      tostring(line.slots or "?"), line.minLevel), tip, true, onChanged)
+      tostring(line.slots or "?"), line.minLevel), tip, line.trackedByDefault ~= false, onChanged)
   end
   for _, hook in ipairs(App.SettingsHooks()) do pcall(hook, add) end
   SettingsPanel.AddReportButton(layout)
