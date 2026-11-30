@@ -184,6 +184,18 @@ test("Thawpelt Sack: Alliance turns in at Ironforge, Horde at Thunder Bluff", fu
   eq(D2.Evaluate(line, { level = 45, faction = "Horde", completed = set(2440) }).status, D2.LINE.DONE)
 end)
 
+test("Red Bag: locked below 55, done once Red Bag Blues is turned in at the bag", function()
+  local dns = {}
+  assert(loadfile(ROOT .. "BagQuests/Core/Domain.lua"))("BagQuests", dns)
+  assert(loadfile(ROOT .. "BagQuests/Data/RedBagBlues.lua"))("BagQuests", dns)
+  local D2 = dns.Domain
+  local line = D2.Get("red_bag")
+  eq(D2.Evaluate(line, { level = 54, faction = "Alliance" }).status, D2.LINE.TOO_LOW)
+  local r = D2.Evaluate(line, { level = 58, faction = "Horde", completed = set(84135, 84137), active = set(84138) })
+  eq(r.current, 4, "carrying Frosty Favors: next stop is Nami in Everlook")
+  eq(D2.Evaluate(line, { level = 60, faction = "Alliance", completed = set(84146) }).status, D2.LINE.DONE)
+end)
+
 ---------------------------------------------------------------- game sim
 local Fake = dofile(ROOT .. "tests/wow.lua")
 local ADDONS = ROOT
@@ -275,7 +287,7 @@ test("second character joins the alts table", function()
   truthy(grid[3][4]:find("lvl 23"), "hunter too low for steel")
   truthy(grid[3][3]:find("sugg 22"), "hunter flagged low for cozy step 1")
   local locked = env.ns.App.Locked(env.ns.App.last.results)
-  eq(lineIds(locked), "stronger_than_steel,cortellos_riddle,platinum_discs,hyjal_postal",
+  eq(lineIds(locked), "stronger_than_steel,cortellos_riddle,platinum_discs,red_bag,hyjal_postal",
     "level-locked lines for the level 15 hunter; Alliance-only lines are left out")
   env.SlashCmdList.BAGQUESTS("alts")
   eq(env.altsNs.AltsWindow.IsShown(), true, "first /bq alts opens the window")
