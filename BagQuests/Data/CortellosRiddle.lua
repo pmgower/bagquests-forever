@@ -21,6 +21,8 @@ ns.Domain.Register({
       object = "Musty Scroll", mapID = 1445, x = 31.1, y = 66.1, turnsIn = 625, starts = 626 },
     { title = "Cortello's Treasure under the waterfall, Hinterlands coast", suggested = 51,
       object = "Cortello's Treasure", mapID = 1425, x = 80.8, y = 46.8, turnsIn = 626,
-      hint = "Underwater at the foot of the waterfall.", reward = "Explorer's Knapsack" },
+      hint = "Underwater at the foot of the waterfall. Do the scrolls in order first: "
+        .. "the chest does nothing without the last riddle in your log.",
+      reward = "Explorer's Knapsack" },
   },
 })

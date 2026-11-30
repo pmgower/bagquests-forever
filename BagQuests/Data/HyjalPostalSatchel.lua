@@ -26,6 +26,7 @@ ns.Domain.Register({
     at(VIZZIE, { title = "Find 4 Missing Mail in the hills north of Everlook", suggested = 56,
       turnsIn = 93406, starts = 93269, hint = "Then bring the mail back to Innkeeper Vizzie." }),
     at(SEBELIA, { title = "Take the mail up to Sebelia", suggested = 58, npc = "Sebelia",
-      turnsIn = 93269, reward = "Hyjal Postal Satchel (18 slots)" }),
+      turnsIn = 93269, reward = "Hyjal Postal Satchel (18 slots) and the Hyjal Postal Clasp",
+      hint = "The Clasp is a trinket that makes you move 5% faster." }),
   },
 })
