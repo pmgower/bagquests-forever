@@ -209,6 +209,18 @@ test("Demon Hide Sack: Horde starts at the Fallen Hero, Alliance in Nethergarde,
   eq(D2.Evaluate(line, { level = 60, faction = "Horde", completed = set(3628) }).status, D2.LINE.DONE)
 end)
 
+test("Supply Bag: done by the Friendly cache quest, or by owning the bag from any rank", function()
+  local dns = {}
+  assert(loadfile(ROOT .. "BagQuests/Core/Domain.lua"))("BagQuests", dns)
+  assert(loadfile(ROOT .. "BagQuests/Data/SupplyBag.lua"))("BagQuests", dns)
+  local D2 = dns.Domain
+  local line = D2.Get("supply_bag")
+  eq(D2.Evaluate(line, { level = 54, faction = "Horde" }).status, D2.LINE.TOO_LOW)
+  eq(D2.Evaluate(line, { level = 60, faction = "Horde", completed = set(9221) }).status, D2.LINE.DONE)
+  eq(D2.Evaluate(line, { level = 60, faction = "Alliance", items = { [22679] = 1 } }).status, D2.LINE.DONE,
+    "bought with the Exalted version: the bag itself counts")
+end)
+
 ---------------------------------------------------------------- game sim
 local Fake = dofile(ROOT .. "tests/wow.lua")
 local ADDONS = ROOT
@@ -300,7 +312,7 @@ test("second character joins the alts table", function()
   truthy(grid[3][4]:find("lvl 23"), "hunter too low for steel")
   truthy(grid[3][3]:find("sugg 22"), "hunter flagged low for cozy step 1")
   local locked = env.ns.App.Locked(env.ns.App.last.results)
-  eq(lineIds(locked), "stronger_than_steel,cortellos_riddle,platinum_discs,demon_hide_sack,red_bag,hyjal_postal",
+  eq(lineIds(locked), "stronger_than_steel,cortellos_riddle,platinum_discs,demon_hide_sack,red_bag,hyjal_postal,supply_bag",
     "level-locked lines for the level 15 hunter; Alliance-only lines are left out")
   env.SlashCmdList.BAGQUESTS("alts")
   eq(env.altsNs.AltsWindow.IsShown(), true, "first /bq alts opens the window")

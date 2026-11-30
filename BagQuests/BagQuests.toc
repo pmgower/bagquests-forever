@@ -28,6 +28,7 @@ Data\PlatinumDiscs.lua
 Data\DemonHideSack.lua
 Data\RedBagBlues.lua
 Data\HyjalPostalSatchel.lua
+Data\SupplyBag.lua
 Adapters\QuestState.lua
 Adapters\Waypoints.lua
 Adapters\Pins.lua
