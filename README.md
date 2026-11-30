@@ -20,6 +20,7 @@ Questlines so far (every one rewards a bag of 10+ slots):
 | **Red Bag** (Red Bag Blues, Tanaris to Burning Steppes) | 16 | both | 55 |
 | **Hyjal Postal Satchel** (new in Forever) | 18 | both | 56 |
 | **Supply Bag** (Argent Dawn cache, Light's Hope Chapel) | 18 | both | 55 |
+| **Darkmoon Storage Box** (50 Faire tickets; off until you tick it) | 14 | both | 6 |
 
 \* Slot count from Classic sources, not yet confirmed in Forever. Quest IDs and
 coordinates come from the Forever Questie database; `/bq verify` confirms them in game.

@@ -414,6 +414,10 @@ test("tracking choices: untick a questline in settings or with /bq track", funct
   env.SlashCmdList.BAGQUESTS("track 3")
   truthy(hasPrint(env, "Deviate Hide Pack: tracked"), "/bq track 3 turns it back on")
   eq(cb.track_deviate_hides.tbl.track_deviate_hides, true)
+  eq(cb.track_darkmoon_storage_box.tbl.track_darkmoon_storage_box, false, "Darkmoon ticket bag starts unticked")
+  cb.track_darkmoon_storage_box:SetValue(true)
+  truthy(lineIds(env.ns.App.Workable(env.ns.App.last.results)):find("darkmoon_storage_box"), "ticking it adds it")
+  cb.track_darkmoon_storage_box:SetValue(false)
   env.save()
 end)
 

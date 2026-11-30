@@ -41,7 +41,7 @@ It is a small, read-only helper. It never accepts, abandons or turns in quests f
 
 ## What it tracks
 
-Twelve bag questlines, from 10 to 18 slots:
+Thirteen bag questlines, from 10 to 18 slots:
 
 * **Cozy Sleeping Bag** (both factions, level 14+): a hidden 7-step chain across both continents to Thoradin's Wall. A 12-slot bag partway through, and at the end a toy that gives +1% XP per minute rested, up to 3%, for 2 hours. Alliance starts in Westfall, Horde in the Barrens.
 * **Stronger than Steel** (Horde, level 23+): Spidersilk Pouch (12 slots) or Spidersilk Sack (10-slot reagent bag).
@@ -55,6 +55,7 @@ Twelve bag questlines, from 10 to 18 slots:
 * **Red Bag** (16 slots, both factions, level 55+): from a half-buried mech on the Tanaris coast, via Everlook, to a camp in Burning Steppes. Rogues and druids lose 2 stealth while it is equipped.
 * **Hyjal Postal Satchel** (18 slots, both factions, level 56+): the mail run between Mount Hyjal and Everlook, new in WoW Forever.
 * **Supply Bag** (18 slots, both factions, level 55+): an Argent Dawn cache at Light's Hope Chapel, paid in Insignias of the Dawn and the Crusade. Needs Friendly with the Argent Dawn.
+* **Darkmoon Storage Box** (14 slots, both factions, level 6+): 50 Darkmoon Faire tickets. Off by default because the Faire only visits some weeks; tick it in Settings or with `/bq track`.
 
 ## How it works
 
