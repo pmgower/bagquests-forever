@@ -16,6 +16,7 @@ Questlines so far (every one rewards a bag of 10+ slots):
 | Spidersilk Pouch / Sack (**Stronger than Steel**) | 12 / 10 reagent | Horde | 23 |
 | **Explorer's Knapsack** (Cortello's Riddle) | 14* | both | 35 |
 | **Thawpelt Sack** (The Platinum Discs, Uldaman) | 14* | both | 40 |
+| **Demon Hide Sack** (the Fallen Hero chain, group finale) | 16 | both | 45 |
 | **Red Bag** (Red Bag Blues, Tanaris to Burning Steppes) | 16 | both | 55 |
 | **Hyjal Postal Satchel** (new in Forever) | 18 | both | 56 |
 

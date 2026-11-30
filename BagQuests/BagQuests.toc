@@ -25,6 +25,7 @@ Data\NightWatch.lua
 Data\DiggingThroughTheOoze.lua
 Data\CortellosRiddle.lua
 Data\PlatinumDiscs.lua
+Data\DemonHideSack.lua
 Data\RedBagBlues.lua
 Data\HyjalPostalSatchel.lua
 Adapters\QuestState.lua

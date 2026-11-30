@@ -41,7 +41,7 @@ It is a small, read-only helper. It never accepts, abandons or turns in quests f
 
 ## What it tracks
 
-Ten bag questlines, from 10 to 18 slots:
+Eleven bag questlines, from 10 to 18 slots:
 
 * **Cozy Sleeping Bag** (both factions, level 14+): a hidden 7-step chain across both continents to Thoradin's Wall. A 12-slot bag partway through, and at the end a toy that gives +1% XP per minute rested, up to 3%, for 2 hours. Alliance starts in Westfall, Horde in the Barrens.
 * **Stronger than Steel** (Horde, level 23+): Spidersilk Pouch (12 slots) or Spidersilk Sack (10-slot reagent bag).
@@ -51,6 +51,7 @@ Ten bag questlines, from 10 to 18 slots:
 * **Ooze-covered Bag** (10 slots, Alliance, level 19+): Sida's lost bag in the Wetlands.
 * **Explorer's Knapsack** (14 slots, both factions, level 35+): Cortello's Riddle, from Stranglethorn to the Hinterlands.
 * **Thawpelt Sack** (14 slots, both factions, level 40+): The Platinum Discs from Uldaman.
+* **Demon Hide Sack** (16 slots, both factions, level 45+): the Fallen Hero of the Horde's long chain through the Swamp of Sorrows, Blasted Lands, Azshara and Stranglethorn. Several elite steps; bring a group for the end.
 * **Red Bag** (16 slots, both factions, level 55+): from a half-buried mech on the Tanaris coast, via Everlook, to a camp in Burning Steppes. Rogues and druids lose 2 stealth while it is equipped.
 * **Hyjal Postal Satchel** (18 slots, both factions, level 56+): the mail run between Mount Hyjal and Everlook, new in WoW Forever.
 
