@@ -1,3 +1,11 @@
+## 0.3.0
+
+- 4 more bag questlines (13 total): Red Bag (16 slots, level 55), Demon Hide Sack (16 slots, the Fallen Hero chain, level 45), Supply Bag (18 slots, Argent Dawn, level 55) and Darkmoon Storage Box (14 slots, 50 Faire tickets)
+- The Darkmoon Storage Box starts unticked, since the Faire is only in town some weeks. Tick it in Settings or with /bq track
+- Elite steps say "bring a group" in their tooltips
+- Hyjal Postal Satchel: the last step also names the Hyjal Postal Clasp speed trinket
+- Explorer's Knapsack: a reminder to follow the scrolls in order before the chest
+
 ## 0.2.1
 
 - Cozy Sleeping Bag: better directions in the step tooltips, from players who've finished it. Where to leave the road in Stonetalon, how to get off the Loch Modan dam, and where the jumping puzzle up Thoradin's Wall starts

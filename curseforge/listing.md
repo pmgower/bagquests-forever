@@ -1,8 +1,8 @@
 # CurseForge listing: copy and paste
 
-Written for **0.2.1**. Paste everything below the "Description" line into the project's
-**Description** field (CurseForge accepts Markdown). It covers the tracker redesign (#11),
-bug reporting (#13) and the window scroll bars (#14).
+Written for **0.3.0**. Paste everything below the "Description" line into the project's
+**Description** field (CurseForge accepts Markdown). It adds four bag questlines (#19-#21, #23) and Darkmoon opt-in tracking,
+plus tooltip hints (#22). Gallery is unchanged from 0.2.1.
 
 **Screenshots (gallery order, files in Paul's Downloads):**
 1. Tracker window: bagquests-active-screen-screenshot-001.png
