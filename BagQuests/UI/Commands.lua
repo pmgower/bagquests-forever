@@ -22,18 +22,39 @@ builtins = {
         end
         App.Print(string.format("%s: %s%s", r.line.title, Domain.Summary(r), where))
       end end },
-  { "verify", "Check our quest IDs against the game", function()
+  { "verify", "Check our quest IDs against the game (opens a window you can copy from)", function()
       local snap = App.last and App.last.snap or ns.QuestState.Snapshot()
+      -- Each line goes to chat (colored) and to the copy window (plain text).
+      local plain = {}
+      local function out(colored, text)
+        App.Print(colored); table.insert(plain, text)
+      end
       for _, line in ipairs(Domain.All()) do
-        for id, name in pairs(line.quests or {}) do
-          local state = snap.completed[id] and "|cff66ff66completed|r" or (snap.active[id] and "|cffffff00in log|r" or "not started")
-          App.Print(string.format("%d %s: %s", id, name, state))
+        table.insert(plain, (#plain > 0 and "\n" or "") .. line.title .. ":")
+        local ids = {}
+        for id in pairs(line.quests or {}) do table.insert(ids, id) end
+        table.sort(ids)
+        for _, id in ipairs(ids) do
+          local name = line.quests[id]
+          local word = snap.completed[id] and "completed" or (snap.active[id] and "in log" or "not started")
+          local state = snap.completed[id] and "|cff66ff66completed|r" or (snap.active[id] and "|cffffff00in log|r" or word)
+          out(string.format("%d %s: %s", id, name, state), string.format("  %d %s: %s", id, name, word))
         end
       end
+      table.insert(plain, "\nYour quest log:")
       App.Print("Your quest log:")
-      for _, e in ipairs(ns.QuestState.LogEntries()) do App.Print(string.format("  %d %s", e.id, e.title or "?")) end
+      for _, e in ipairs(ns.QuestState.LogEntries()) do
+        local text = string.format("  %d %s", e.id, e.title or "?")
+        out(text, text)
+      end
       for name, m in pairs(App.DB().mismatches) do
-        App.Print(string.format("|cffff6060mismatch|r %s: Forever %d, data %d", name, m.actual, m.expected))
+        out(string.format("|cffff6060mismatch|r %s: Forever %d, data %d", name, m.actual, m.expected),
+          string.format("MISMATCH %s: Forever %d, data %d", name, m.actual, m.expected))
+      end
+      if ns.CopyWindow then
+        local level = snap.level and (" (level " .. snap.level .. ")") or ""
+        ns.CopyWindow.Show("Ctrl+C to copy, then paste it wherever you need it.",
+          string.format("BagQuests %s /bq verify%s\n\n%s", App.VERSION, level, table.concat(plain, "\n")))
       end end },
   { "pins", "Toggle dim pins for later steps on the world map", function()
       local s = App.Settings(); s.showLaterPins = not s.showLaterPins
