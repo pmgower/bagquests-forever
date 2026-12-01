@@ -328,6 +328,11 @@ test("finishing the chain clears it from the tracker", function()
   eq(lineIds(w), "stronger_than_steel,deviate_hides")
   env.SlashCmdList.BAGQUESTS("verify")
   truthy(hasPrint(env, "79976 This Must Be the Place: .*completed"), "verify lists completion")
+  local cw = env.ns.CopyWindow
+  truthy(cw.IsShown(), "verify opens the copy window")
+  truthy(cw.text:find("79976 This Must Be the Place: completed", 1, true), "copy text has the result, no color codes")
+  truthy(not cw.text:find("|c", 1, true), "plain text for pasting")
+  truthy(cw.text:find("Cozy Sleeping Bag:", 1, true) and cw.text:find("Your quest log:", 1, true), "grouped by questline")
   env.save()
 end)
 

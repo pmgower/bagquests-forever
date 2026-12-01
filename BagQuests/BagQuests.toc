@@ -39,4 +39,5 @@ UI\Tracker.lua
 UI\SettingsPanel.lua
 UI\MinimapButton.lua
 UI\FeedbackWindow.lua
+UI\CopyWindow.lua
 UI\Commands.lua
