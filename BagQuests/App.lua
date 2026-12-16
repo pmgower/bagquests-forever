@@ -13,7 +13,7 @@ local db
 local listeners, commands = {}, {}
 
 App.DEFAULTS = { errorPrompt = true, tracker = true, minimapPins = true, showLaterPins = true, locked = false,
-  minimapButton = true, theme = "frost" }
+  minimapButton = true, theme = "dusk", themeVersion = 2 }
 
 function App.Print(msg) DEFAULT_CHAT_FRAME:AddMessage("|cffe0a040BagQuests|r " .. tostring(msg)) end
 
@@ -263,6 +263,9 @@ frame:SetScript("OnEvent", function(_, event, arg1)
     BagQuestsDB = BagQuestsDB or {}
     db = BagQuestsDB
     db.settings = db.settings or {}
+    -- Frost Steel was the default before Pheubar Dusk. Someone still on it never picked it, so move
+    -- them to the new default once; a scheme picked after that is kept.
+    if db.settings.themeVersion == nil and db.settings.theme == "frost" then db.settings.theme = App.DEFAULTS.theme end
     for k, v in pairs(App.DEFAULTS) do if db.settings[k] == nil then db.settings[k] = v end end
     db.mismatches = db.mismatches or {}
     db.skips = db.skips or {}
