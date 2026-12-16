@@ -1,3 +1,9 @@
+## 0.3.1
+
+- New Pheubar Dusk look, shared by all Pheubar addons: near-black windows with a soft purple accent. If you were on the old default you move to Dusk once; your old scheme is still there with /bq theme
+- Windows are now solid, so the game no longer shows through
+- A new quest satchel icon
+
 ## 0.3.0
 
 - 4 more bag questlines (13 total): Red Bag (16 slots, level 55), Demon Hide Sack (16 slots, the Fallen Hero chain, level 45), Supply Bag (18 slots, Argent Dawn, level 55) and Darkmoon Storage Box (14 slots, 50 Faire tickets)
