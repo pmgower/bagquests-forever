@@ -15,7 +15,11 @@ Window.CHROME_H = HEADER_H + 4 + GRIP_PAD -- height that isn't content
 
 -- Color schemes (switch with /bq theme). Colors are 0-1 RGB(A); hex strings
 -- are for |c escapes in text.
+-- Pheubar Dusk is the look all Pheubar addons share: near-black slate with one soft purple accent
+-- (title rule, highlights and scroll thumbs). A scheme without an accent uses its edge.
 Window.THEMES = {
+  { key = "dusk", name = "Pheubar Dusk", bg = { 0.071, 0.071, 0.090, 1.00 }, edge = { 0.36, 0.35, 0.44 },
+    title = "eceaf2", hint = "bba8ee", accent = { 0.667, 0.588, 0.855 } },
   { key = "frost", name = "Frost Steel", bg = { 0.05, 0.07, 0.11, 1.00 }, edge = { 0.50, 0.61, 0.76 },
     title = "b9d3f5", hint = "9fd0ff" },
   { key = "deepwater", name = "Deepwater", bg = { 0.04, 0.09, 0.10, 1.00 }, edge = { 0.25, 0.65, 0.63 },
@@ -25,7 +29,7 @@ Window.THEMES = {
   { key = "classic", name = "Classic Black", bg = { 0, 0, 0, 1.00 }, edge = { 0.42, 0.42, 0.42 },
     title = "ffd100", hint = "9fd0ff" },
 }
-Window.DEFAULT_THEME = "frost"
+Window.DEFAULT_THEME = "dusk"
 
 function Window.Theme(key)
   for _, t in ipairs(Window.THEMES) do if t.key == key then return t end end
@@ -68,7 +72,7 @@ function Window.New(opts)
   f:SetClampedToScreen(true)
   if f.SetBackdrop then
     f:SetBackdrop({
-      bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
+      bgFile = "Interface\\Buttons\\WHITE8x8", -- solid; the tooltip background is itself see-through
       edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
       tile = true, tileSize = 16, edgeSize = 14,
       insets = { left = 3, right = 3, top = 3, bottom = 3 },
@@ -382,11 +386,18 @@ function W:ApplyTheme()
   end
   local r, g, b = Window.Rgb(theme.title)
   if self.titleText then self.titleText:SetTextColor(r, g, b) end
-  if self.headerLine then self.headerLine:SetColorTexture(theme.edge[1], theme.edge[2], theme.edge[3], 0.55) end
+  local a = theme.accent or theme.edge
+  if self.headerLine then
+    -- An accent draws a solid 2px rule under the title bar; otherwise a faint edge-colored line.
+    self.headerLine:SetHeight(theme.accent and 2 or 1)
+    self.headerLine:SetColorTexture(a[1], a[2], a[3], theme.accent and 1 or 0.55)
+  end
   for _, bar in ipairs({ self.vbar, self.hbar }) do
     bar.track:SetColorTexture(theme.edge[1], theme.edge[2], theme.edge[3], 0.15)
-    bar.thumb:SetColorTexture(theme.edge[1], theme.edge[2], theme.edge[3], 1)
+    bar.thumb:SetColorTexture(a[1], a[2], a[3], 1)
   end
-  for _, hl in ipairs(self.highlights) do hl:SetColorTexture(r, g, b, 0.10) end
+  for _, hl in ipairs(self.highlights) do
+    if theme.accent then hl:SetColorTexture(a[1], a[2], a[3], 0.14) else hl:SetColorTexture(r, g, b, 0.10) end
+  end
   if self.opts.onTheme then self.opts.onTheme(theme) end
 end
